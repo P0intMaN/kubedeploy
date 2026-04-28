@@ -1,0 +1,26 @@
+# kind's config schema
+# not to be confused with k8s manifest.
+# this is read by kind to provision
+# dev cluster (one control, two worker)
+
+# Why kind over minkube?
+# minikube -- runs a full fledged vM
+# kind runs lightweight docker containers as nodes
+# ----------------------
+
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kubedeploy-dev
+nodes:
+  
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080 # exposes control plane container's port  to hostPort
+        hostPort: 30080 # exposes host's port to accept usually containersPort
+        protocol: TCP
+
+        # usually NodePort in k8s uses 30000 - 32767 range.. hence port: 30080
+
+  - role: worker
+  - role: worker

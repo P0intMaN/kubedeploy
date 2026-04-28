@@ -1,0 +1,20 @@
+[project]
+name = "kubedeploy"
+version = "0.1.0"
+description = "Automated build discovery and deploy system for Kubernetes."
+readme = "README.md"
+authors = [
+    { name = "Pratheek Unni", email = "pratheekastro3@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "uvicorn[standard]>=0.46.0",
+]
+
+[project.scripts]
+kubedeploy = "kubedeploy:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
